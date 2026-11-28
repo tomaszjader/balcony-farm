@@ -43,3 +43,7 @@ The contact form continues to prepare an email for the visitor to send; enabling
 ## Russian version
 
 Russian content is available at `/ru/`, with PL / EN / RU navigation on every page. The shared build includes all three language directories for both hosting platforms. Calculator amounts remain in PLN; Russian number formatting and quantity labels are localized.
+
+## Spanish and German versions
+
+Spanish is available at `/es/` and German at `/de/`. The language chooser links all five versions and works with keyboard and touch. Both hosting builds include all five static documents, localized metadata and calculator/form messages. Monetary assumptions remain in PLN.

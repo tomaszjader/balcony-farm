@@ -305,3 +305,15 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var
 #nl-badge-frame { display: none !important; }
 
 .language-nav{display:flex;gap:10px;align-items:center}.language-nav .language-switch{margin-left:0}.language-switch[aria-current=page]{font-weight:600;border-bottom-width:2px}@media(max-width:860px){.language-nav{margin-left:auto;gap:6px}.language-nav .language-switch{padding:9px 3px}.site-header{gap:12px}}html[lang=ru] .scroll-scrub__title{font-size:clamp(3rem,6.2vw,6.5rem)}@media(max-width:580px){html[lang=ru] .scroll-scrub__title{font-size:8.6vw}html[lang=ru] .brand{font-size:20px}}
+
+/* Compact, keyboard-accessible language chooser for all five versions. */
+.language-picker{position:relative;flex:0 0 auto;font-size:13px}
+.language-picker>summary{display:flex;align-items:center;gap:9px;min-height:44px;padding:10px 9px;border-bottom:1px solid currentColor}
+.language-picker>summary::-webkit-details-marker{display:none}
+.language-picker .language-nav{position:absolute;right:0;top:calc(100% + 10px);display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:170px;max-height:65dvh;overflow-y:auto;margin:0;padding:8px;border:1px solid var(--farm-line);border-radius:14px;background:var(--farm-paper);color:var(--farm-ink);box-shadow:0 8px 24px rgba(23,61,46,.12)}
+.language-picker .language-switch{display:block;min-height:44px;padding:11px 14px!important;margin:0;border:0;border-radius:7px;font-size:14px}
+.language-picker .language-switch:hover,.language-picker .language-switch:focus-visible,.language-picker .language-switch[aria-current=page]{background:var(--farm-ground);color:var(--farm-ink)}
+.language-picker .language-switch[aria-current=page]{font-weight:600}
+html[lang=es] .scroll-scrub__title,html[lang=de] .scroll-scrub__title{font-size:clamp(3rem,6.5vw,6.6rem)}
+@media(max-width:860px){.language-picker{margin-left:auto}.language-picker .language-nav{margin:0}.site-header{gap:14px}}
+@media(max-width:580px){html[lang=es] .scroll-scrub__title,html[lang=de] .scroll-scrub__title{font-size:8.9vw}}

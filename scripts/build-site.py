@@ -65,11 +65,11 @@ def build(archive=None):
         stage.mkdir()
         for name in ("index.html", "styles.css", "main.js", ".nojekyll", "site.webmanifest", "robots.txt", "sitemap.xml"):
             shutil.copy2(ROOT / name, stage / name)
-        for language in ("en", "ru"):
+        for language in ("en", "ru", "es", "de"):
             shutil.copytree(ROOT / language, stage / language)
         with zipfile.ZipFile(media) as bundle:
             bundle.extractall(stage)
-        for name in ("index.html", "en/index.html", "ru/index.html", "sitemap.xml"):
+        for name in ("index.html", "en/index.html", "ru/index.html", "es/index.html", "de/index.html", "sitemap.xml"):
             path = stage / name
             path.write_text(path.read_text(encoding="utf-8").replace(SOURCE_URL, html.escape(origin, quote=True)), encoding="utf-8")
         path = stage / "robots.txt"
@@ -81,7 +81,7 @@ def build(archive=None):
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)
-    print("Static site ready in _site (Polish: /, English: /en/, Russian: /ru/).")
+    print("Static site ready in _site (Polish: /, English: /en/, Russian: /ru/, Spanish: /es/, German: /de/).")
     print("Canonical site URL: " + origin)
 
 if __name__ == "__main__":

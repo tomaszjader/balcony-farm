@@ -3,7 +3,10 @@ const LANG = document.documentElement.lang;
 const EN = LANG === 'en';
 const RU = LANG === 'ru';
 const russian = {"Menu +":"Меню +","Close ×":"Закрыть ×"," hens":" кур"," eggs":" яиц"," PLN":" PLN","Check your inputs":"Проверьте данные","value above entered costs":"стоимость яиц превышает расходы","costs exceed the value of the eggs":"расходы превышают стоимость яиц","Enter a message of at least 10 characters.":"Введите сообщение длиной не менее 10 символов.","Hello!\n\n":"Здравствуйте!\n\n","\nReply email: ":"\nАдрес для ответа: ","BalconyFarm enquiry":"Вопрос о BalconyFarm","Text copied.":"Текст скопирован.","Text selected. Use your keyboard shortcut to copy it.":"Текст выделен. Скопируйте его сочетанием клавиш."};
-const tr = (pl,en) => RU ? (russian[en] ?? en) : EN ? en : pl;
+const spanish = {"Menu +":"Menú +","Close ×":"Cerrar ×"," hens":" gallinas"," eggs":" huevos"," PLN":" PLN","Check your inputs":"Revisa los datos","value above entered costs":"el valor supera los costes indicados","costs exceed the value of the eggs":"los costes superan el valor de los huevos","Enter a message of at least 10 characters.":"Escribe un mensaje de al menos 10 caracteres.","Hello!\n\n":"¡Hola!\n\n","\nReply email: ":"\nCorreo de respuesta: ","BalconyFarm enquiry":"Consulta sobre BalconyFarm","Text copied.":"Texto copiado.","Text selected. Use your keyboard shortcut to copy it.":"Texto seleccionado. Cópialo con el atajo de teclado."};
+const german = {"Menu +":"Menü +","Close ×":"Schließen ×"," hens":" Hühner"," eggs":" Eier"," PLN":" PLN","Check your inputs":"Prüfe deine Eingaben","value above entered costs":"Wert über den eingegebenen Kosten","costs exceed the value of the eggs":"Kosten übersteigen den Wert der Eier","Enter a message of at least 10 characters.":"Gib eine Nachricht mit mindestens 10 Zeichen ein.","Hello!\n\n":"Hallo!\n\n","\nReply email: ":"\nAntwortadresse: ","BalconyFarm enquiry":"Anfrage zu BalconyFarm","Text copied.":"Text kopiert.","Text selected. Use your keyboard shortcut to copy it.":"Text markiert. Kopiere ihn mit deiner Tastenkombination."};
+const translations = {ru: russian, es: spanish, de: german};
+const tr = (pl,en) => LANG === 'pl' ? pl : (translations[LANG]?.[en] ?? en);
 const ruPlural = (n, forms) => forms[n % 100 >= 11 && n % 100 <= 14 ? 2 : n % 10 === 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 ? 1 : 2];
 const siteRoot = new URL(LANG === 'pl' ? './' : '../', document.baseURI);
 
@@ -126,13 +129,13 @@ function setupJourney() {
 setupJourney();
 
 const fields = ['hens','eggs','price','feed','bedding','other'];
-const money = value => new Intl.NumberFormat(RU ? 'ru-RU' : EN ? 'en-GB' : 'pl-PL',{maximumFractionDigits:0}).format(value);
+const money = value => new Intl.NumberFormat(({pl:'pl-PL',en:'en-GB',ru:'ru-RU',es:'es-ES',de:'de-DE'})[LANG] ?? 'en-GB',{maximumFractionDigits:0}).format(value);
 function calculate() {
   const input=fields.map(id=>$('#'+id));
   const valid=input.every(el=>el.value!==''&&Number.isFinite(Number(el.value))&&Number(el.value)>=Number(el.min)&&Number(el.value)<=Number(el.max));
   const [hens,eggs,price,feed,bedding,other]=input.map(el=>Number(el.value));
   $('#hens-count').replaceChildren(document.createTextNode(String(hens)));
-  const unit=document.createElement('span');unit.textContent=RU ? ' '+ruPlural(hens,['курица','курицы','кур']) : tr(' szt.', ' hens');$('#hens-count').append(unit);
+  const unit=document.createElement('span');unit.textContent=RU ? ' '+ruPlural(hens,['курица','курицы','кур']) : LANG === 'es' ? (hens === 1 ? ' gallina' : ' gallinas') : LANG === 'de' ? (hens === 1 ? ' Huhn' : ' Hühner') : tr(' szt.', ' hens');$('#hens-count').append(unit);
   $('#calculator-error').hidden=valid;
   const monthly=hens*eggs*30/7;
   const value=monthly*price;
@@ -164,3 +167,14 @@ $('#copy-message').addEventListener('click',async()=>{
   catch{$('#prepared-message').focus();$('#prepared-message').select();$('#copy-status').textContent=tr('Zaznaczono treść. Skopiuj ją skrótem klawiaturowym.', 'Text selected. Use your keyboard shortcut to copy it.');}
 });
 $('#edit-message').addEventListener('click',()=>{contactForm.hidden=false;preview.hidden=true;$('#message').focus();});
+
+const languagePicker = document.querySelector('.language-picker');
+document.addEventListener('click', event => {
+  if (languagePicker?.open && !languagePicker.contains(event.target)) languagePicker.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && languagePicker?.open) {
+    languagePicker.open = false;
+    languagePicker.querySelector('summary').focus();
+  }
+});
