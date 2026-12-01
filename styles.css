@@ -306,7 +306,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var
 
 .language-nav{display:flex;gap:10px;align-items:center}.language-nav .language-switch{margin-left:0}.language-switch[aria-current=page]{font-weight:600;border-bottom-width:2px}@media(max-width:860px){.language-nav{margin-left:auto;gap:6px}.language-nav .language-switch{padding:9px 3px}.site-header{gap:12px}}html[lang=ru] .scroll-scrub__title{font-size:clamp(3rem,6.2vw,6.5rem)}@media(max-width:580px){html[lang=ru] .scroll-scrub__title{font-size:8.6vw}html[lang=ru] .brand{font-size:20px}}
 
-/* Compact, keyboard-accessible language chooser for all five versions. */
+/* Compact, keyboard-accessible language chooser for all language versions. */
 .language-picker{position:relative;flex:0 0 auto;font-size:13px}
 .language-picker>summary{display:flex;align-items:center;gap:9px;min-height:44px;padding:10px 9px;border-bottom:1px solid currentColor}
 .language-picker>summary::-webkit-details-marker{display:none}
@@ -317,3 +317,9 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var
 html[lang=es] .scroll-scrub__title,html[lang=de] .scroll-scrub__title{font-size:clamp(3rem,6.5vw,6.6rem)}
 @media(max-width:860px){.language-picker{margin-left:auto}.language-picker .language-nav{margin:0}.site-header{gap:14px}}
 @media(max-width:580px){html[lang=es] .scroll-scrub__title,html[lang=de] .scroll-scrub__title{font-size:8.9vw}}
+
+/* CJK system fonts keep Chinese readable without another font download. */
+html[lang=zh-Hans] body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif!important}
+html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] h3{letter-spacing:normal}
+html[lang=zh-Hans] .scroll-scrub__title{font-size:clamp(3rem,6.2vw,6.3rem)}
+@media(max-width:580px){html[lang=zh-Hans] .scroll-scrub__title{font-size:9vw}}

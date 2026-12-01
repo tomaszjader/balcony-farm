@@ -47,3 +47,7 @@ Russian content is available at `/ru/`, with PL / EN / RU navigation on every pa
 ## Spanish and German versions
 
 Spanish is available at `/es/` and German at `/de/`. The language chooser links all five versions and works with keyboard and touch. Both hosting builds include all five static documents, localized metadata and calculator/form messages. Monetary assumptions remain in PLN.
+
+## Simplified Chinese version
+
+Simplified Chinese is available at `/zh/` (`zh-Hans`), linked from all six language versions. The shared GitHub Pages and Netlify build includes the page, localized calculator and email messages, sitemap and alternate-language metadata. Amounts remain in PLN. Chinese uses system CJK fonts.
