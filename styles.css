@@ -323,3 +323,7 @@ html[lang=zh-Hans] body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans C
 html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] h3{letter-spacing:normal}
 html[lang=zh-Hans] .scroll-scrub__title{font-size:clamp(3rem,6.2vw,6.3rem)}
 @media(max-width:580px){html[lang=zh-Hans] .scroll-scrub__title{font-size:9vw}}
+
+/* French headings retain the same proportions as other longer translations. */
+html[lang=fr] .scroll-scrub__title{font-size:clamp(3rem,6.5vw,6.6rem)}
+@media(max-width:580px){html[lang=fr] .scroll-scrub__title{font-size:8.9vw}}

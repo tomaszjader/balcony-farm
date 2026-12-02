@@ -51,3 +51,7 @@ Spanish is available at `/es/` and German at `/de/`. The language chooser links 
 ## Simplified Chinese version
 
 Simplified Chinese is available at `/zh/` (`zh-Hans`), linked from all six language versions. The shared GitHub Pages and Netlify build includes the page, localized calculator and email messages, sitemap and alternate-language metadata. Amounts remain in PLN. Chinese uses system CJK fonts.
+
+## French version
+
+French is available at `/fr/`. All seven language versions link to each other. Both hosting builds include the French page, localized calculator and email messages, sitemap and alternate-language metadata. Monetary assumptions remain in PLN.
