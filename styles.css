@@ -327,3 +327,7 @@ html[lang=zh-Hans] .scroll-scrub__title{font-size:clamp(3rem,6.2vw,6.3rem)}
 /* French headings retain the same proportions as other longer translations. */
 html[lang=fr] .scroll-scrub__title{font-size:clamp(3rem,6.5vw,6.6rem)}
 @media(max-width:580px){html[lang=fr] .scroll-scrub__title{font-size:8.9vw}}
+
+/* Portuguese headings use the scale of other longer translations. */
+html[lang=pt-PT] .scroll-scrub__title{font-size:clamp(3rem,6.5vw,6.6rem)}
+@media(max-width:580px){html[lang=pt-PT] .scroll-scrub__title{font-size:8.9vw}}

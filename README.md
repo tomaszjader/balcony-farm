@@ -55,3 +55,7 @@ Simplified Chinese is available at `/zh/` (`zh-Hans`), linked from all six langu
 ## French version
 
 French is available at `/fr/`. All seven language versions link to each other. Both hosting builds include the French page, localized calculator and email messages, sitemap and alternate-language metadata. Monetary assumptions remain in PLN.
+
+## Portuguese version
+
+European Portuguese is available at `/pt/` (`pt-PT`). All eight language versions link to each other. Both hosting builds include the Portuguese page, localized calculator and email messages, sitemap and alternate-language metadata. Monetary assumptions remain in PLN.
