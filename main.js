@@ -8,7 +8,8 @@ const german = {"Menu +":"Menü +","Close ×":"Schließen ×"," hens":" Hühner"
 const chinese = {"Menu +":"菜单 +","Close ×":"关闭 ×"," hens":" 只母鸡"," eggs":" 枚"," PLN":" PLN","Check your inputs":"请检查输入数据","value above entered costs":"鸡蛋价值高于填写的支出","costs exceed the value of the eggs":"支出高于鸡蛋价值","Enter a message of at least 10 characters.":"请输入至少10个字符的留言。","Hello!\n\n":"你好！\n\n","\nReply email: ":"\n回复邮箱：","BalconyFarm enquiry":"BalconyFarm 咨询","Text copied.":"文本已复制。","Text selected. Use your keyboard shortcut to copy it.":"文本已选中，请使用快捷键复制。"};
 const french = {"Menu +":"Menu +","Close ×":"Fermer ×"," hens":" poules"," eggs":" œufs"," PLN":" PLN","Check your inputs":"Vérifiez vos données","value above entered costs":"la valeur dépasse les dépenses saisies","costs exceed the value of the eggs":"les dépenses dépassent la valeur des œufs","Enter a message of at least 10 characters.":"Saisissez un message d’au moins 10 caractères.","Hello!\n\n":"Bonjour !\n\n","\nReply email: ":"\nE-mail de réponse : ","BalconyFarm enquiry":"Demande concernant BalconyFarm","Text copied.":"Texte copié.","Text selected. Use your keyboard shortcut to copy it.":"Texte sélectionné. Copiez-le avec votre raccourci clavier."};
 const portuguese = {"Menu +":"Menu +","Close ×":"Fechar ×"," hens":" galinhas"," eggs":" ovos"," PLN":" PLN","Check your inputs":"Verifique os dados","value above entered costs":"o valor excede os custos introduzidos","costs exceed the value of the eggs":"os custos excedem o valor dos ovos","Enter a message of at least 10 characters.":"Escreva uma mensagem com pelo menos 10 caracteres.","Hello!\n\n":"Olá!\n\n","\nReply email: ":"\nE-mail de resposta: ","BalconyFarm enquiry":"Pedido de informação sobre BalconyFarm","Text copied.":"Texto copiado.","Text selected. Use your keyboard shortcut to copy it.":"Texto selecionado. Copie-o com o atalho de teclado."};
-const translations = {ru: russian, es: spanish, de: german, 'zh-Hans': chinese, fr: french, 'pt-PT': portuguese};
+const dutch = {"Menu +":"Menu +","Close ×":"Sluiten ×"," hens":" kippen"," eggs":" eieren"," PLN":" PLN","Check your inputs":"Controleer je invoer","value above entered costs":"de waarde is hoger dan de ingevoerde kosten","costs exceed the value of the eggs":"de kosten zijn hoger dan de waarde van de eieren","Enter a message of at least 10 characters.":"Voer een bericht van minimaal 10 tekens in.","Hello!\n\n":"Hallo!\n\n","\nReply email: ":"\nE-mailadres voor antwoord: ","BalconyFarm enquiry":"Vraag over BalconyFarm","Text copied.":"Tekst gekopieerd.","Text selected. Use your keyboard shortcut to copy it.":"Tekst geselecteerd. Kopieer deze met je sneltoets."};
+const translations = {ru: russian, es: spanish, de: german, 'zh-Hans': chinese, fr: french, 'pt-PT': portuguese, nl: dutch};
 const tr = (pl,en) => LANG === 'pl' ? pl : (translations[LANG]?.[en] ?? en);
 const ruPlural = (n, forms) => forms[n % 100 >= 11 && n % 100 <= 14 ? 2 : n % 10 === 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 ? 1 : 2];
 const siteRoot = new URL(LANG === 'pl' ? './' : '../', document.baseURI);
@@ -132,20 +133,20 @@ function setupJourney() {
 setupJourney();
 
 const fields = ['hens','eggs','price','feed','bedding','other'];
-const money = value => new Intl.NumberFormat(({pl:'pl-PL',en:'en-GB',ru:'ru-RU',es:'es-ES',de:'de-DE','zh-Hans':'zh-CN',fr:'fr-FR','pt-PT':'pt-PT'})[LANG] ?? 'en-GB',{maximumFractionDigits:0}).format(value);
+const money = value => new Intl.NumberFormat(({pl:'pl-PL',en:'en-GB',ru:'ru-RU',es:'es-ES',de:'de-DE','zh-Hans':'zh-CN',fr:'fr-FR','pt-PT':'pt-PT',nl:'nl-NL'})[LANG] ?? 'en-GB',{maximumFractionDigits:0}).format(value);
 function calculate() {
   const input=fields.map(id=>$('#'+id));
   const valid=input.every(el=>el.value!==''&&Number.isFinite(Number(el.value))&&Number(el.value)>=Number(el.min)&&Number(el.value)<=Number(el.max));
   const [hens,eggs,price,feed,bedding,other]=input.map(el=>Number(el.value));
   $('#hens-count').replaceChildren(document.createTextNode(String(hens)));
-  const unit=document.createElement('span');unit.textContent=RU ? ' '+ruPlural(hens,['курица','курицы','кур']) : LANG === 'es' ? (hens === 1 ? ' gallina' : ' gallinas') : LANG === 'de' ? (hens === 1 ? ' Huhn' : ' Hühner') : LANG === 'fr' ? (hens === 1 ? ' poule' : ' poules') : LANG === 'pt-PT' ? (hens === 1 ? ' galinha' : ' galinhas') : tr(' szt.', ' hens');$('#hens-count').append(unit);
+  const unit=document.createElement('span');unit.textContent=RU ? ' '+ruPlural(hens,['курица','курицы','кур']) : LANG === 'es' ? (hens === 1 ? ' gallina' : ' gallinas') : LANG === 'de' ? (hens === 1 ? ' Huhn' : ' Hühner') : LANG === 'fr' ? (hens === 1 ? ' poule' : ' poules') : LANG === 'pt-PT' ? (hens === 1 ? ' galinha' : ' galinhas') : LANG === 'nl' ? (hens === 1 ? ' kip' : ' kippen') : tr(' szt.', ' hens');$('#hens-count').append(unit);
   $('#calculator-error').hidden=valid;
   const monthly=hens*eggs*30/7;
   const value=monthly*price;
   const costs=feed+bedding+other;
   const balance=value-costs;
   $('#balance').textContent=valid?money(balance):'…';
-  $('#monthly-eggs').textContent=valid?money(monthly)+(RU ? ' '+ruPlural(Math.round(monthly),['яйцо','яйца','яиц']) : LANG === 'fr' ? (Math.round(monthly) === 1 ? ' œuf' : ' œufs') : LANG === 'pt-PT' ? (Math.round(monthly) === 1 ? ' ovo' : ' ovos') : tr(' szt.', ' eggs')):'…';
+  $('#monthly-eggs').textContent=valid?money(monthly)+(RU ? ' '+ruPlural(Math.round(monthly),['яйцо','яйца','яиц']) : LANG === 'fr' ? (Math.round(monthly) === 1 ? ' œuf' : ' œufs') : LANG === 'pt-PT' ? (Math.round(monthly) === 1 ? ' ovo' : ' ovos') : LANG === 'nl' ? (Math.round(monthly) === 1 ? ' ei' : ' eieren') : tr(' szt.', ' eggs')):'…';
   $('#egg-value').textContent=valid?money(value)+tr(' zł', ' PLN'):'…';
   $('#total-costs').textContent=valid?money(costs)+tr(' zł', ' PLN'):'…';
   $('#balance-explanation').textContent=!valid?tr('Uzupełnij założenia', 'Check your inputs'):balance>=0?tr('wartość ponad wpisane koszty', 'value above entered costs'):tr('koszty powyżej wartości jajek', 'costs exceed the value of the eggs');

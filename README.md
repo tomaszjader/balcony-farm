@@ -59,3 +59,7 @@ French is available at `/fr/`. All seven language versions link to each other. B
 ## Portuguese version
 
 European Portuguese is available at `/pt/` (`pt-PT`). All eight language versions link to each other. Both hosting builds include the Portuguese page, localized calculator and email messages, sitemap and alternate-language metadata. Monetary assumptions remain in PLN.
+
+## Dutch version
+
+Dutch is available at `/nl/`. All nine language versions link to each other. Both hosting builds include the Dutch page, localized calculator and email messages, sitemap and alternate-language metadata. Monetary assumptions remain in PLN.
