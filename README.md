@@ -63,3 +63,7 @@ European Portuguese is available at `/pt/` (`pt-PT`). All eight language version
 ## Dutch version
 
 Dutch is available at `/nl/`. All nine language versions link to each other. Both hosting builds include the Dutch page, localized calculator and email messages, sitemap and alternate-language metadata. Monetary assumptions remain in PLN.
+
+## Swedish version
+
+Swedish is available at `/sv/`. All ten language versions link to each other. Both hosting builds include the Swedish page, localized calculator and email messages, sitemap and alternate-language metadata. Monetary assumptions remain in PLN.

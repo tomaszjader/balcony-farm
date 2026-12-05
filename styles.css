@@ -335,3 +335,7 @@ html[lang=pt-PT] .scroll-scrub__title{font-size:clamp(3rem,6.5vw,6.6rem)}
 /* Dutch headings share the scale of other longer translations. */
 html[lang=nl] .scroll-scrub__title{font-size:clamp(3rem,6.5vw,6.6rem)}
 @media(max-width:580px){html[lang=nl] .scroll-scrub__title{font-size:8.9vw}}
+
+/* Swedish headings share the scale of other longer translations. */
+html[lang=sv] .scroll-scrub__title{font-size:clamp(3rem,6.5vw,6.6rem)}
+@media(max-width:580px){html[lang=sv] .scroll-scrub__title{font-size:8.9vw}}
